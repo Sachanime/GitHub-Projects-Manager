@@ -1,0 +1,16 @@
+services:
+  gpm:
+    build: .
+    restart: unless-stopped
+    # Facultatif : la page de configuration suffit.
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      # Accessible seulement depuis la machine : placer un proxy HTTPS devant.
+      - 127.0.0.1:4180:4180
+    volumes:
+      - data:/data
+
+volumes:
+  data:
